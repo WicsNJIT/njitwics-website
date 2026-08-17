@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events · Women in Computing Society</title>
+    <meta
+      name="description"
+      content="See upcoming WiCS events on our Google Calendar."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/wics_logo.webp" type="image/webp" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/wics_logo.webp" alt="" width="48" height="48" />
+          <span class="brand-text">
+            <span class="brand-name">WiCS</span>
+            <span class="brand-sub">Women in Computing</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="events.html" aria-current="page">Events</a>
+          <a href="resources.html">Resources</a>
+          <a href="team.html">Get Involved</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Calendar</p>
+          <h1>Upcoming events</h1>
+          <p class="lead">
+            Workshops, socials, and mentorship mixers all in one place. 
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal" style="padding-top: 0.5rem">
+        <div class="container">
+          <div class="calendar-wrap">
+            <!--
+              Replace the src with your public Google Calendar embed URL:
+              Google Calendar → Settings → Integrate calendar → Embed code
+            -->
+            <iframe
+              title="WiCS Google Calendar"
+              src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;bgcolor=%23F5F0E6&amp;ctz=America%2FNew_York&amp;showTitle=0&amp;showNav=1&amp;showDate=1&amp;showPrint=0&amp;showTabs=1&amp;showCalendars=0&amp;showTz=1"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="calendar-note">
+            <code></code>.
+          </p>
+
+          <div class="btn-row" style="justify-content: center; margin-top: 1.5rem">
+            <a class="btn btn-primary" href="team.html#join">Get reminders on Discord</a>
+            <a class="btn btn-secondary" href="resources.html">Browse resources</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="assets/wics_logo.webp" alt="" width="52" height="52" />
+            <div>
+              <h3>WiCS</h3>
+              <p>
+                Women in Computing Society — your cozy home base for community,
+                code, and career growth on campus.
+              </p>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="about.html">About</a>
+            <a href="events.html">Events</a>
+            <a href="resources.html">Resources</a>
+            <a href="team.html">Our Team</a>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="team.html#join">Join Discord</a>
+            <a href="team.html#sponsors">Sponsors</a>
+            <a href="mailto:wics@example.edu">wics@example.edu</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Women in Computing Society</span>
+          <span>Made with warmth for our campus community</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
