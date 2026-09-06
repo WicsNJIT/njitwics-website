@@ -21,7 +21,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.html">
-          <img src="assets/wics_logo.webp" alt="" width="48" height="48" />
+          <img src="assets/official_logo_wics.png" alt="WiCS logo" width="48" height="48" />
           <span class="brand-text">
             <span class="brand-name">Women in Computing Society</span>
           </span>
@@ -56,8 +56,32 @@
           </div>
           <div class="hero-visual">
             <img class="bamboo-deco left" src="assets/bamboo.svg" alt="" />
-            <div class="hero-badge">
-              <img src="assets/wics_logo.webp" alt="WiCS red panda logo" />
+            <div class="hero-card-container">
+              <div
+                class="hero-flip-card"
+                role="button"
+                tabindex="0"
+                aria-label="Winnie the mascot card. Click to flip"
+                aria-pressed="false"
+              >
+                <!-- Front face: Mascot logo -->
+                <div class="hero-card-face hero-card-front">
+                  <div class="hero-logo-wrap">
+                    <img
+                      src="assets/wics_logo.webp"
+                      alt="WiCS red panda mascot logo"
+                      class="hero-logo-img"
+                    />
+                  </div>
+                </div>
+
+                <!-- Back face: Mascot name -->
+                <div class="hero-card-face hero-card-back">
+                  <div class="mascot-details">
+                    <h2 class="mascot-name">Winnie 🐾</h2>
+                  </div>
+                </div>
+              </div>
             </div>
             <img class="bamboo-deco right" src="assets/bamboo.svg" alt="" />
           </div>
@@ -252,7 +276,6 @@
             <a href="resources.html">Resources</a>
             <a href="team.html">Our Team</a>
             <a href="get-involved.html">Get Involved</a>
-            <a href="sponsors.html">Sponsors</a>
           </div>
           <div class="footer-col">
             <h4>Connect</h4>

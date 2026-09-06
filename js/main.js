@@ -128,4 +128,21 @@
       });
     }
   }
+
+  // Hero mascot flip card
+  const mascotCard = document.querySelector(".hero-flip-card");
+  if (mascotCard) {
+    const toggleFlip = () => {
+      const isFlipped = mascotCard.classList.toggle("is-flipped");
+      mascotCard.setAttribute("aria-pressed", isFlipped ? "true" : "false");
+    };
+
+    mascotCard.addEventListener("click", toggleFlip);
+    mascotCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  }
 })();
