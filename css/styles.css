@@ -1312,43 +1312,50 @@ add-to-calendar-button:focus-within {
 }
 
 /* Sponsors */
+.sponsors-grid,
 .sponsor-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
 
 .sponsor-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.5rem;
-  text-align: center;
+  padding: 1.75rem 2.5rem;
   box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 300px);
+  min-height: 115px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.sponsor-card-logo {
-  width: 100%;
-  height: 80px;
-  margin-bottom: 1rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px dashed var(--border);
-  background: var(--beige);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: var(--muted);
+.sponsor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage);
+  box-shadow: 0 8px 24px rgba(74, 44, 40, 0.12);
 }
 
-.sponsor-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+.sponsor-logo {
+  max-width: 210px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s var(--ease);
 }
 
-.sponsor-card p {
-  font-size: 0.92rem;
-  color: var(--text-soft);
-  margin-bottom: 1rem;
+.sponsor-card:hover .sponsor-logo {
+  transform: scale(1.03);
 }
 
 .sponsor-form {
