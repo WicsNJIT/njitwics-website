@@ -732,19 +732,20 @@ p:last-child {
 
 /* Dynamic Event Cards & Calendar Integration */
 #events-container,
+#home-events-container,
 .events-dynamic-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 #events-container .event-card,
+#home-events-container .event-card,
 .events-week .event-card {
-  flex: 1 1 300px;
-  max-width: 100%;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .event-card h3 {
@@ -1838,6 +1839,8 @@ add-to-calendar-button:focus-within {
     width: min(100%, 280px);
   }
 
+  #events-container,
+  #home-events-container,
   .events-week,
   .values-grid,
   .team-grid,
@@ -1903,6 +1906,8 @@ add-to-calendar-button:focus-within {
     position: relative;
   }
 
+  #events-container,
+  #home-events-container,
   .events-week,
   .values-grid,
   .pillars,
