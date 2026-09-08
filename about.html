@@ -217,7 +217,7 @@
       const defaultEvents = [
         {
           "Category": "Workshop",
-          "Title": "GitHub & Competitive Programming Fundamentals (GBM 1)",
+          "Title": "GitHub & Competitive Programming Fundamentals",
           "Date": "2026-09-09",
           "StartTime": "14:30",
           "EndTime": "16:00",
@@ -235,7 +235,7 @@
         },
         {
           "Category": "Showcase",
-          "Title": "Post-GirlHacks Technical Project Showcase & Symposium (GBM 2)",
+          "Title": "Post-GirlHacks Technical Project Showcase & Symposium",
           "Date": "2026-10-14",
           "StartTime": "14:30",
           "EndTime": "16:00",
@@ -244,7 +244,7 @@
         },
         {
           "Category": "Competition",
-          "Title": "Shark Tank: Startup Pitch Competition & Faculty Review (GBM 3)",
+          "Title": "Shark Tank: Startup Pitch Competition & Faculty Review",
           "Date": "2026-12-02",
           "StartTime": "14:30",
           "EndTime": "16:00",
@@ -252,6 +252,17 @@
           "Description": "Pitch your tech project ideas to a panel of faculty judges for end-of-semester feedback and prizes."
         }
       ];
+
+      function cleanTitle(title) {
+        if (!title) return "";
+        const cleaned = title
+          .replace(/\s*\(\s*GBM(?:\s*#?\d+)?\s*\)/gi, "")
+          .replace(/\s*[-–—:]\s*GBM(?:\s*#?\d+)?\b/gi, "")
+          .replace(/\bGBM(?:\s*#?\d+)?\s*[-–—:]\s*/gi, "")
+          .replace(/\bGBM(?:\s*#?\d+)?\b/gi, "")
+          .trim();
+        return cleaned || title;
+      }
 
       function formatTime12(t) {
         if (!t) return "";
@@ -333,9 +344,10 @@
             const card = document.createElement("div");
             card.className = "event-card";
             const cat = (event.Category || "").toLowerCase().trim();
+            const title = cleanTitle(event.Title);
             card.innerHTML = `
               <span class="badge badge-${cat}" data-category="${cat}">${event.Category || "Event"}</span>
-              <h3>${event.Title}</h3>
+              <h3>${title}</h3>
               <p><strong>Date:</strong> ${event.Date}</p>
               <p><strong>Time:</strong> ${formatEventTimeDisplay(event.StartTime, event.EndTime)}</p>
               <p><strong>Location:</strong> ${event.Location || "TBA"}</p>
@@ -343,7 +355,7 @@
               
               <!-- Add to Calendar Button Element -->
               <add-to-calendar-button
-                name="${event.Title}"
+                name="${title}"
                 options="'Google','Apple','Outlook.com'"
                 startDate="${event.Date}"
                 startTime="${formatTime24(event.StartTime)}"
