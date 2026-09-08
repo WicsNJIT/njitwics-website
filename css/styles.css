@@ -1358,6 +1358,54 @@ add-to-calendar-button:focus-within {
   transform: scale(1.03);
 }
 
+/* Sponsor Collaboration Box */
+.sponsor-collaborate {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.collaborate-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.5rem, 4vw, 2.25rem);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.collaborate-icon {
+  font-size: 2.2rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.collaborate-box h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.35rem);
+  margin-bottom: 0.75rem;
+  color: var(--chestnut);
+}
+
+.collaborate-box p {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-bottom: 0.85rem;
+}
+
+.collaborate-email-link {
+  color: var(--terracotta);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease);
+}
+
+.collaborate-email-link:hover {
+  color: var(--maroon);
+}
+
 .sponsor-form {
   background: var(--surface);
   border: 2px solid var(--maroon);
