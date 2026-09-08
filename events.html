@@ -16,6 +16,8 @@
     />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="assets/wics_logo.webp" type="image/webp" />
+    <!-- Step 3: Calendar Library -->
+    <script src="https://cdn.jsdelivr.net/npm/add-to-calendar-button@2" async defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -53,17 +55,8 @@
 
       <section class="section reveal" style="padding-top: 0.5rem">
         <div class="container">
-          <div class="calendar-wrap">
-            <!--
-              Replace the src with your public Google Calendar embed URL:
-              Google Calendar → Settings → Integrate calendar → Embed code
-            -->
-            <iframe
-              title="WiCS Google Calendar"
-              src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;bgcolor=%23F5F0E6&amp;ctz=America%2FNew_York&amp;showTitle=0&amp;showNav=1&amp;showDate=1&amp;showPrint=0&amp;showTabs=1&amp;showCalendars=0&amp;showTz=1"
-              loading="lazy"
-            ></iframe>
-          </div>
+          <!-- Container where event cards will appear -->
+          <div id="events-container" style="display: flex; flex-wrap: wrap; gap: 20px;"></div>
         </div>
       </section>
     </main>
@@ -134,5 +127,167 @@
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
     <script src="js/main.js"></script>
+    <script>
+      // Step 4: Fetch data from Google Sheet & render event cards
+      // Replace YOUR_SHEET_ID with your actual Google Sheet ID
+      const SHEET_ID = "YOUR_SHEET_ID";
+
+      // Preloaded data from your Google Sheet (WiCS Events)
+      const defaultEvents = [
+        {
+          "Category": "Workshop",
+          "Title": "GitHub & Competitive Programming Fundamentals (GBM 1)",
+          "Date": "2026-09-09",
+          "StartTime": "14:30",
+          "EndTime": "16:00",
+          "Location": "CC 225",
+          "Description": "Kick off the semester with our first general body meeting focusing on Git fundamentals and competitive coding basics."
+        },
+        {
+          "Category": "Hackathon",
+          "Title": "GirlHacks",
+          "Date": "2026-10-03",
+          "StartTime": "7:00",
+          "EndTime": "18:00",
+          "Location": "CC",
+          "Description": "Our signature annual hackathon! Runs from Saturday morning through Sunday evening."
+        },
+        {
+          "Category": "Showcase",
+          "Title": "Post-GirlHacks Technical Project Showcase & Symposium (GBM 2)",
+          "Date": "2026-10-14",
+          "StartTime": "14:30",
+          "EndTime": "16:00",
+          "Location": "TBA",
+          "Description": "Showcase your GirlHacks projects, view peer demos, and receive feedback from guest speakers."
+        },
+        {
+          "Category": "Competition",
+          "Title": "Shark Tank: Startup Pitch Competition & Faculty Review (GBM 3)",
+          "Date": "2026-12-02",
+          "StartTime": "14:30",
+          "EndTime": "16:00",
+          "Location": "TBA",
+          "Description": "Pitch your tech project ideas to a panel of faculty judges for end-of-semester feedback and prizes."
+        }
+      ];
+
+      function formatTime12(t) {
+        if (!t) return "";
+        t = t.trim();
+        const m12 = t.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+        if (m12) {
+          const h = parseInt(m12[1], 10);
+          const m = m12[2] !== undefined ? m12[2] : "00";
+          const ampm = m12[3].toUpperCase();
+          return `${h}:${m} ${ampm}`;
+        }
+        const m24 = t.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+        if (m24) {
+          let h = parseInt(m24[1], 10);
+          const m = m24[2];
+          const ampm = h >= 12 ? "PM" : "AM";
+          h = h % 12 || 12;
+          return `${h}:${m} ${ampm}`;
+        }
+        return t;
+      }
+
+      function formatTime24(t) {
+        if (!t) return "";
+        t = t.trim();
+        const m12 = t.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+        if (m12) {
+          let h = parseInt(m12[1], 10);
+          const m = m12[2] !== undefined ? m12[2] : "00";
+          const isPM = m12[3].toLowerCase() === "pm";
+          if (isPM && h < 12) h += 12;
+          if (!isPM && h === 12) h = 0;
+          return `${String(h).padStart(2, "0")}:${m}`;
+        }
+        const m24 = t.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+        if (m24) {
+          return `${String(m24[1]).padStart(2, "0")}:${m24[2]}`;
+        }
+        return t;
+      }
+
+      function formatEventTimeDisplay(startTime, endTime) {
+        const start = formatTime12(startTime);
+        const end = formatTime12(endTime);
+        if (start && end) {
+          return `${start} - ${end} EST`;
+        }
+        if (start) {
+          return `${start} EST`;
+        }
+        if (end) {
+          return `${end} EST`;
+        }
+        return "TBD";
+      }
+
+      function renderCards(events) {
+        const container = document.getElementById("events-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        events.forEach(event => {
+          // 2. Build the HTML card structure
+          const card = document.createElement("div");
+          card.className = "event-card";
+          const cat = (event.Category || "").toLowerCase().trim();
+          card.innerHTML = `
+            <span class="badge badge-${cat}" data-category="${cat}">${event.Category || "Event"}</span>
+            <h3>${event.Title}</h3>
+            <p><strong>Date:</strong> ${event.Date}</p>
+            <p><strong>Time:</strong> ${formatEventTimeDisplay(event.StartTime, event.EndTime)}</p>
+            <p><strong>Location:</strong> ${event.Location || "TBA"}</p>
+            <p>${event.Description}</p>
+            
+            <!-- Add to Calendar Button Element -->
+            <add-to-calendar-button
+              name="${event.Title}"
+              options="'Google','Apple','Outlook.com'"
+              startDate="${event.Date}"
+              startTime="${formatTime24(event.StartTime)}"
+              endTime="${formatTime24(event.EndTime)}"
+              timeZone="America/New_York"
+              location="${event.Location || 'TBA'}"
+              description="${event.Description}"
+              buttonStyle="round"
+              lightMode="bodyScheme"
+              hideBackground="true"
+              trigger="click"
+              listStyle="dropdown-static"
+            ></add-to-calendar-button>
+          `;
+
+          container.appendChild(card);
+        });
+      }
+
+      // 1. Fetch data from your Google Sheet (opensheet API)
+      if (SHEET_ID && SHEET_ID !== "YOUR_SHEET_ID") {
+        fetch(`https://opensheet.elk.sh/${SHEET_ID}/1`)
+          .then(response => {
+            if (!response.ok) throw new Error("Could not fetch sheet data");
+            return response.json();
+          })
+          .then(events => {
+            if (Array.isArray(events) && events.length > 0) {
+              renderCards(events);
+            } else {
+              renderCards(defaultEvents);
+            }
+          })
+          .catch(err => {
+            console.warn("Using fallback events data:", err);
+            renderCards(defaultEvents);
+          });
+      } else {
+        renderCards(defaultEvents);
+      }
+    </script>
   </body>
 </html>

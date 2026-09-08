@@ -670,17 +670,22 @@ p:last-child {
 }
 
 .event-card {
+  position: relative;
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   padding: 1.35rem 1.4rem;
   box-shadow: var(--shadow);
-  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 .event-card:hover {
-  transform: translateY(-4px);
   border-color: var(--sage);
+  box-shadow: 0 6px 20px rgba(74, 44, 40, 0.12);
+}
+
+.event-card:focus-within {
+  z-index: 30;
 }
 
 .event-tag {
@@ -723,6 +728,147 @@ p:last-child {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+}
+
+/* Dynamic Event Cards & Calendar Integration */
+#events-container,
+.events-dynamic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+#events-container .event-card,
+.events-week .event-card {
+  flex: 1 1 300px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--chestnut);
+  margin-top: 0.25rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+}
+
+.event-card p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.event-card p strong {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.event-card p:last-of-type {
+  margin-top: 0.4rem;
+  margin-bottom: 1.25rem;
+  color: var(--text-soft);
+  flex-grow: 1;
+}
+
+/* Category Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+  align-self: flex-start;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  border: 1px solid var(--sage-deep);
+}
+
+.badge.badge-workshop,
+.badge[data-category="workshop"] {
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  border-color: var(--sage-deep);
+}
+
+.badge.badge-hackathon,
+.badge[data-category="hackathon"] {
+  background: rgba(184, 80, 66, 0.15);
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.badge.badge-showcase,
+.badge[data-category="showcase"] {
+  background: rgba(212, 168, 75, 0.25);
+  color: #8a6a1a;
+  border-color: rgba(212, 168, 75, 0.6);
+}
+
+.badge.badge-competition,
+.badge[data-category="competition"] {
+  background: var(--blush);
+  color: var(--chestnut);
+  border-color: var(--terracotta);
+}
+
+.badge.badge-social,
+.badge[data-category="social"] {
+  background: var(--blush);
+  color: var(--chestnut);
+  border-color: var(--terracotta);
+}
+
+.badge.badge-mentorship,
+.badge[data-category="mentorship"] {
+  background: rgba(212, 168, 75, 0.25);
+  color: #8a6a1a;
+  border-color: rgba(212, 168, 75, 0.6);
+}
+
+/* Add-to-Calendar Web Component */
+add-to-calendar-button {
+  margin-top: auto;
+  align-self: flex-start;
+  position: relative;
+  z-index: 10;
+  --overlay-background: transparent;
+  --btn-background: var(--cream);
+  --btn-text: var(--chestnut);
+  --btn-border: 1.5px solid var(--border);
+  --btn-hover-background: var(--surface);
+  --btn-hover-border: 1.5px solid var(--terracotta);
+  --btn-shadow: var(--shadow-sm);
+  --list-background: var(--surface);
+  --list-hover-background: var(--cream);
+  --list-text: var(--chestnut);
+  --list-hover-text: var(--terracotta);
+  --list-shadow: 0 8px 24px rgba(74, 44, 40, 0.18);
+  --font-family: var(--font-body);
+  --font: var(--font-body);
+}
+
+add-to-calendar-button:hover,
+add-to-calendar-button:focus-within {
+  z-index: 40;
+}
+
+.events-empty-msg {
+  width: 100%;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  padding: 2.2rem 1.25rem;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
 }
 
 /* Values */
@@ -1091,7 +1237,7 @@ p:last-child {
 .member h3 {
   font-size: 1.42rem;
   color: var(--maroon);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.65rem;
   line-height: 1.25;
 }
 
