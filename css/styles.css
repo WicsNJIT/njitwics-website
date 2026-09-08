@@ -1647,11 +1647,24 @@ add-to-calendar-button:focus-within {
   text-decoration: underline;
 }
 
+.faq-container {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+#faq .section-head {
+  text-align: center;
+  margin-inline: auto;
+  margin-bottom: 1.75rem;
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  max-width: 720px;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
 }
 
 .faq-item {
