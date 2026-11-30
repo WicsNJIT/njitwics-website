@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+.cursor/
+
+# Original photos (convert to .jpg before adding to assets/)
+*.HEIC
+*.heic
